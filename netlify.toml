@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+[[redirects]]
+  from = "https://www.vdsinfratechniek.nl/*"
+  to = "https://vdsinfratechniek.nl/:splat"
+  status = 301
+  force = true

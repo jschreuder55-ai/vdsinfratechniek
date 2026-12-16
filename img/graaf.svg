@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 -20 660 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Minigraver graaft een sleuf">
+<defs>
+ <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4ECF2"/><stop offset="1" stop-color="#C9D6E1"/></linearGradient>
+ <linearGradient id="gtr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4A33"/><stop offset="1" stop-color="#3A271B"/></linearGradient>
+ <style>
+  .g *{transform-box:view-box}
+  .boom{transform-origin:400px 380px;animation:boom 5s cubic-bezier(.45,0,.3,1) infinite}
+  .stick{transform-origin:560px 230px;animation:stick 5s cubic-bezier(.45,0,.3,1) infinite}
+  .bkt{transform-origin:640px 410px;animation:bkt 5s cubic-bezier(.45,0,.3,1) infinite}
+  .load{animation:load 5s steps(1) infinite}
+  .cab{transform-origin:290px 440px;animation:cab 5s ease-in-out infinite}
+  .drop circle{animation:drop 5s cubic-bezier(.5,0,1,1) infinite;opacity:0}
+  .drop circle:nth-child(2){animation-delay:.05s}.drop circle:nth-child(3){animation-delay:.1s}.drop circle:nth-child(4){animation-delay:.14s}
+  .pile{transform-origin:770px 456px;animation:pile 5s ease-out infinite}
+  .cl{animation:cl 40s linear infinite}
+  @keyframes boom{0%,100%{transform:none}25%{transform:rotate(14deg)}50%{transform:rotate(14deg)}70%,86%{transform:rotate(-6deg)}}
+  @keyframes stick{0%,100%{transform:none}25%{transform:rotate(-10deg)}50%{transform:rotate(18deg)}70%,86%{transform:rotate(-20deg)}}
+  @keyframes bkt{0%,100%{transform:none}25%{transform:rotate(-25deg)}50%,72%{transform:rotate(35deg)}84%{transform:rotate(-45deg)}}
+  @keyframes load{0%,46%{opacity:0}47%,80%{opacity:1}81%,100%{opacity:0}}
+  @keyframes cab{0%,100%{transform:none}25%,50%{transform:translateY(2px) rotate(.4deg)}70%{transform:translateY(-1px)}}
+  @keyframes drop{0%,80%{opacity:0;transform:translate(0,0)}81%{opacity:1}97%{opacity:1;transform:translate(14px,108px)}100%{opacity:0;transform:translate(14px,112px)}}
+  @keyframes pile{0%,84%{transform:scale(1,1)}92%{transform:scale(1.04,1.12)}100%{transform:scale(1,1)}}
+  @keyframes cl{to{transform:translateX(-200px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+ </style>
+</defs>
+<rect y="-100" width="800" height="1000" fill="url(#gsky)"/>
+<g class="cl" fill="#fff" opacity=".7"><ellipse cx="180" cy="110" rx="70" ry="18"/><ellipse cx="560" cy="80" rx="90" ry="20"/><ellipse cx="900" cy="130" rx="80" ry="18"/></g>
+<g fill="#B4C4D2"><rect x="40" y="250" width="70" height="200"/><rect x="120" y="290" width="50" height="160"/><rect x="560" y="230" width="60" height="220"/><rect x="630" y="280" width="90" height="170"/><rect x="730" y="250" width="50" height="200"/><path d="M660 200v-60h6v60zM600 146h120v6H600z"/></g>
+<g stroke="#F4F7FA" stroke-width="4" opacity=".9"><path d="M0 380H800M0 440H800"/><path d="M20 370v80M80 370v80M140 370v80M200 370v80M260 370v80M320 370v80M380 370v80M440 370v80M500 370v80M560 370v80M620 370v80M680 370v80M740 370v80"/></g>
+<rect y="455" width="800" height="400" fill="#8DA0B3"/><rect y="455" width="800" height="8" fill="#A9B9C8"/>
+<path d="M560 455 H730 L722 600 H568 Z" fill="url(#gtr)"/><path d="M568 600H722" stroke="#2A1C13" stroke-width="4"/>
+<path d="M580 585 H710" stroke="#F2C230" stroke-width="12" stroke-linecap="round"/>
+<g class="pile"><path d="M728 456 C740 420 790 418 812 456Z" fill="#7A5539"/><path d="M745 440 c8-6 18-8 26-4" stroke="#8E6647" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g class="drop" fill="#6B4A33"><circle cx="700" cy="350" r="7"/><circle cx="712" cy="342" r="5"/><circle cx="690" cy="345" r="5"/><circle cx="705" cy="336" r="4"/></g>
+<g><path d="M70 600 l18-60 18 60z" fill="#FD7100"/><path d="M76 580h24M82 560h12" stroke="#fff" stroke-width="7"/><rect x="58" y="596" width="60" height="8" rx="2" fill="#E2E8EE"/></g>
+<g class="g">
+ <g class="cab">
+  <rect x="150" y="438" width="290" height="62" rx="31" fill="#1F3A68"/><rect x="164" y="450" width="262" height="38" rx="19" fill="none" stroke="#4FB3C4" stroke-width="5"/><path d="M230 464h130M230 474h130" stroke="#8FB4D8" stroke-width="4" stroke-linecap="round"/>
+  <rect x="250" y="425" width="90" height="16" fill="#2B4B80"/>
+  <path d="M170 440 V372 a12 12 0 0 1 12-12 H410 a10 10 0 0 1 10 10 V440 Z" fill="#FD7100"/><rect x="170" y="432" width="250" height="8" fill="#D8380F"/>
+  <path d="M188 384h40M188 398h40M188 412h40" stroke="#1F3A68" stroke-width="6" stroke-linecap="round"/>
+  <path d="M232 370 V250 q0-26 26-26 h70 q30 0 38 30 l26 116Z" fill="#1F3A68"/><path d="M248 360 V258 q0-16 16-16 h60 q20 0 26 22 l22 96Z" fill="#DCEBF5"/>
+  <circle cx="300" cy="288" r="13" fill="#F4D7B9"/><path d="M285 286 a15 15 0 0 1 30 0z" fill="#FD7100"/><path d="M282 286h36" stroke="#FD7100" stroke-width="4"/><path d="M286 304 h28 l6 50 h-40z" fill="#FD7100"/><path d="M296 304 v50" stroke="#E6E8EB" stroke-width="5"/>
+  <path d="M340 330 l14 -30" stroke="#1F3A68" stroke-width="4"/><circle cx="354" cy="298" r="4" fill="#1F3A68"/>
+ </g>
+ <g class="boom">
+  <path d="M388 392 L546 220 L578 244 L420 404 Z" fill="#FD7100"/><path d="M420 404 L578 244" stroke="#D8380F" stroke-width="7"/>
+  <path d="M420 360 L520 260" stroke="#1F3A68" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="400" cy="380" r="12" fill="#1F3A68"/>
+  <g class="stick">
+   <path d="M548 222 L586 238 L656 404 L626 418 Z" fill="#FD7100"/><path d="M586 238 L656 404" stroke="#D8380F" stroke-width="6"/>
+   <path d="M574 250 L630 380" stroke="#1F3A68" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="560" cy="230" r="11" fill="#1F3A68" stroke="#FD7100" stroke-width="4"/>
+   <g class="bkt">
+    <path d="M626 400 q-34 6 -40 44 q-4 36 26 52 l34 8 q-8-30 6-58 q14-26 36-34z" fill="#2B4B80"/>
+    <path d="M612 496 l-6 14 M626 500 l-4 14 M640 503 l-2 13" stroke="#9FB3C8" stroke-width="5" stroke-linecap="round"/>
+    <path class="load" d="M604 452 q22-20 60-12 q-10 20-8 40 q-30 6-52-28z" fill="#6B4A33"/>
+    <circle cx="640" cy="410" r="11" fill="#1F3A68" stroke="#FD7100" stroke-width="4"/>
+   </g>
+  </g>
+ </g>
+</g>
+<g><path d="M760 600 l18-60 18 60z" fill="#FD7100"/><path d="M766 580h24M772 560h12" stroke="#fff" stroke-width="7"/><rect x="748" y="596" width="60" height="8" rx="2" fill="#E2E8EE"/></g>
+</svg>

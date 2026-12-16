@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Raketboring: vanuit een startput boort een raket onder de oprit door en trekt een mantelbuis mee naar de ontvangstput">
+<defs>
+ <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4ECF2"/><stop offset="1" stop-color="#CBD8E3"/></linearGradient>
+ <linearGradient id="so" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5539"/><stop offset=".45" stop-color="#5E412C"/><stop offset="1" stop-color="#3A271B"/></linearGradient>
+ <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E1F15"/><stop offset="1" stop-color="#1E140D"/></linearGradient>
+ <pattern id="pv" width="30" height="14" patternUnits="userSpaceOnUse"><rect width="30" height="14" fill="#9AA6B2"/><path d="M0 13.5h30M14.5 0v7M29.5 7v7" stroke="#7D8894" stroke-width="1"/></pattern>
+ <clipPath id="pipe-c"><rect class="pc" x="232" y="300" width="380" height="24"/></clipPath>
+ <style>
+  *{transform-box:view-box}
+  .rk{animation:rk 7s cubic-bezier(.45,0,.4,1) infinite}
+  .rk .bd{animation:jit .12s linear infinite}
+  .pc{transform-origin:232px 312px;animation:pc 7s cubic-bezier(.45,0,.4,1) infinite}
+  .vb path{animation:vb .6s ease-out infinite;opacity:0;transform-box:fill-box;transform-origin:0 50%}
+  .vb path:nth-child(2){animation-delay:.2s}.vb path:nth-child(3){animation-delay:.4s}
+  .vbw{animation:vbw 7s linear infinite}
+  .air{stroke-dasharray:6 8;animation:air .5s linear infinite}
+  .lab{opacity:0;animation:lab 7s ease infinite}
+  .l2{animation-delay:.2s}
+  .ok{opacity:0;animation:ok 7s ease infinite}
+  .cl{animation:cl 50s linear infinite}
+  @keyframes rk{0%,8%{transform:translateX(0);opacity:1}72%{transform:translateX(350px);opacity:1}80%{transform:translateX(362px);opacity:0}100%{transform:translateX(362px);opacity:0}}
+  @keyframes pc{0%,8%{transform:scaleX(.03)}72%,100%{transform:scaleX(1)}}
+  @keyframes jit{0%{transform:translateY(0)}50%{transform:translateY(.8px)}100%{transform:translateY(0)}}
+  @keyframes vb{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.4)}}
+  @keyframes vbw{0%,8%{opacity:1;transform:translateX(0)}72%{opacity:1;transform:translateX(350px)}74%,100%{opacity:0;transform:translateX(350px)}}
+  @keyframes air{to{stroke-dashoffset:-14}}
+  @keyframes lab{0%,4%{opacity:0}10%,94%{opacity:1}100%{opacity:0}}
+  @keyframes ok{0%,74%{opacity:0;transform:translateY(6px)}80%,94%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes cl{to{transform:translateX(-220px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.pc{transform:none}.rk{transform:translateX(350px);opacity:0}.lab,.ok{opacity:1}}
+  text{font-family:Manrope,"Helvetica Neue",Arial,sans-serif}
+ </style>
+</defs>
+<rect width="800" height="520" fill="url(#sk)"/>
+<g class="cl" fill="#fff" opacity=".75"><ellipse cx="150" cy="60" rx="70" ry="16"/><ellipse cx="520" cy="44" rx="90" ry="18"/><ellipse cx="880" cy="70" rx="80" ry="16"/></g>
+<!-- woning -->
+<g><path d="M30 210V118l70-52 70 52v92z" fill="#E2E8EE"/><path d="M22 122l78-60 78 60" fill="none" stroke="#1F3A68" stroke-width="10" stroke-linejoin="round"/>
+ <rect x="56" y="140" width="34" height="34" fill="#DCEBF5" stroke="#1F3A68" stroke-width="3"/><rect x="112" y="150" width="34" height="60" fill="#2B4B80"/></g>
+<!-- tuinhuis -->
+<g><path d="M650 210v-58l55-28 55 28v58z" fill="#B98A5E"/><path d="M644 154l61-32 61 32" fill="none" stroke="#6B4A33" stroke-width="7" stroke-linejoin="round"/><rect x="690" y="168" width="28" height="42" fill="#6B4A33"/></g>
+<!-- grond -->
+<rect y="210" width="800" height="310" fill="url(#so)"/>
+<g fill="#4E3626" opacity=".55"><circle cx="300" cy="380" r="3"/><circle cx="420" cy="430" r="2.5"/><circle cx="520" cy="360" r="3"/><circle cx="660" cy="450" r="2.5"/><circle cx="120" cy="420" r="3"/><circle cx="360" cy="470" r="2"/></g>
+<!-- maaiveld: tuin links, oprit midden, gazon rechts -->
+<rect x="0" y="204" width="200" height="8" fill="#5E9A4B"/>
+<rect x="264" y="200" width="300" height="12" fill="url(#pv)"/>
+<rect x="264" y="198" width="300" height="3" fill="#6E7A86"/>
+<rect x="564" y="204" width="236" height="8" fill="#5E9A4B"/>
+<path d="M200 204h64M564 204h22" stroke="#5E9A4B" stroke-width="8"/>
+<!-- auto op de oprit -->
+<g transform="translate(330 150)"><path d="M8 40h154v-16l-22-6-18-18H54L34 18 10 22z" fill="#1F3A68"/><path d="M60 4h40l14 14H48z" fill="#DCEBF5"/><circle cx="42" cy="44" r="12" fill="#17121A"/><circle cx="130" cy="44" r="12" fill="#17121A"/><circle cx="42" cy="44" r="4" fill="#A9B9C8"/><circle cx="130" cy="44" r="4" fill="#A9B9C8"/></g>
+<!-- startput en ontvangstput -->
+<path d="M200 212h64v124h-64z" fill="url(#pt)"/><path d="M586 212h54v124h-54z" fill="url(#pt)"/>
+<path d="M196 212l8-6h52l8 6M582 212l8-6h42l8 6" fill="#7A5539"/>
+<!-- compressor + luchtslang -->
+<g><rect x="120" y="176" width="58" height="34" rx="4" fill="#FD7100"/><rect x="128" y="184" width="22" height="10" fill="#17121A" opacity=".35"/><circle cx="132" cy="212" r="5" fill="#17121A"/><circle cx="168" cy="212" r="5" fill="#17121A"/></g>
+<path d="M178 196c24 0 34 10 34 40v76" fill="none" stroke="#17121A" stroke-width="5" stroke-linecap="round"/>
+<path class="air" d="M178 196c24 0 34 10 34 40v76" fill="none" stroke="#FFC27A" stroke-width="2" stroke-linecap="round"/>
+<!-- mantelbuis (groeit mee) -->
+<g clip-path="url(#pipe-c)"><rect x="232" y="304" width="380" height="16" rx="8" fill="#FD7100"/><rect x="232" y="306" width="380" height="4" rx="2" fill="#FFB067" opacity=".8"/></g>
+<!-- trillingen -->
+<g class="vbw"><g class="vb" fill="none" stroke="#FFC27A" stroke-width="2" stroke-linecap="round"><path d="M282 292a26 26 0 0 1 0 40" transform="translate(0 0)"/><path d="M292 286a34 34 0 0 1 0 52"/><path d="M302 280a42 42 0 0 1 0 64"/></g></g>
+<!-- raket -->
+<g class="rk"><g class="bd"><rect x="232" y="300" width="44" height="24" rx="6" fill="#4D5966"/><path d="M276 300h6l14 12-14 12h-6z" fill="#2F3842"/><rect x="238" y="304" width="30" height="4" rx="2" fill="#A9B9C8"/></g></g>
+<!-- labels -->
+<g class="lab" font-size="15" font-weight="700" fill="#17121A">
+ <g><rect x="166" y="356" width="132" height="30" rx="15" fill="#fff"/><text x="232" y="376" text-anchor="middle">Startput</text></g>
+ <g class="l2"><rect x="550" y="356" width="126" height="30" rx="15" fill="#fff"/><text x="613" y="376" text-anchor="middle">Ontvangstput</text></g>
+ <g><rect x="324" y="236" width="180" height="30" rx="15" fill="#17121A"/><text x="414" y="256" text-anchor="middle" fill="#fff">Oprit blijft liggen</text></g>
+</g>
+<g class="ok"><rect x="306" y="420" width="216" height="40" rx="20" fill="#2E8B57"/><path d="M326 440l7 7 12-14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="356" y="446" font-size="16" font-weight="700" fill="#fff">Mantelbuis ligt erin</text></g>
+</svg>
