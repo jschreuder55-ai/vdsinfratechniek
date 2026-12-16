@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<script src="/js/vds-backend.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Raketboring, graafwerk en sleuvenwerk in Woudenberg | Van Doorn Schreuder</title>
 <meta name="description" content="Graven zonder rommel: raketboring zonder open sleuf, graafwerk, mantelbuizen en kabels naar de tuin. Gaswerk als onderaannemer. Woudenberg, regio Utrecht.">
@@ -716,7 +717,7 @@ textarea{min-height:100px;resize:vertical}
 .lgn-l>*{position:relative;z-index:1}.lgn-l .lo{width:min(260px,60%);height:auto}
 .lgn-l h2{font-size:clamp(34px,4vw,56px);max-width:12ch}.lgn-l p{color:#C9C3CF;max-width:40ch;margin-top:10px}
 .lgn-r{display:grid;place-items:center;padding:clamp(24px,5vw,64px)}
-.lgc{width:min(420px,100%);display:grid;gap:16px}
+.lgc{width:min(420px,100%);display:grid;gap:16px}.lgf{display:grid;gap:14px}.lgf label{display:grid;gap:6px;font-weight:600;font-size:14px}.lgf input{font:inherit;font-weight:500;padding:13px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}.lgf input:focus{outline:3px solid color-mix(in srgb,var(--or) 45%,transparent);border-color:var(--or)}.lgf .sbtn{justify-content:center;min-height:50px}.lgm{margin:0;min-height:1.3em;font-size:14px;color:#C9302C}.lgm.ok{color:#1E8E4E}.lgl{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px}.lgl:hover{color:var(--ink)}.lgx{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#17121A;font-weight:800}.edr.gr.uit{opacity:.55}
 .lgc h1{font-size:clamp(36px,4vw,48px)}.lgc>p{margin:0;color:var(--mute)}
 .lgc .go{display:grid;gap:10px;margin-top:8px}
 .lgc .go a{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);text-decoration:none;color:var(--ink);transition:border-color .25s,transform .25s var(--e)}
@@ -866,7 +867,7 @@ body.app #hd,body.app footer,body.app .cta,body.app #mb,body.app #prog{display:n
    <button role="tab" data-v="brieven" aria-selected="false">Brieven<span class="n" id="pn-br">0</span></button>
    <button role="tab" data-v="ploeg" aria-selected="false">Ploeg en materieel</button>
   </nav>
-  <div class="pa-r"><a href="#beheer" class="bhl" hidden>Beheer</a><a href="#home">Website</a></div>
+  <div class="pa-r"><a href="#beheer" class="bhl" hidden>Beheer</a><a href="#home">Website</a><a href="#home" class="bhl" data-uit hidden>Uitloggen</a></div>
  </div></div>
  <main class="pa-main" id="pmain">
   <div class="pa-gate" id="pgate"><h2>Even kijken of je toegang hebt</h2><p class="mu">De planning is alleen voor de planner en de directie.</p></div>
@@ -988,8 +989,15 @@ body.app #hd,body.app footer,body.app .cta,body.app #mb,body.app #prog{display:n
   <button type="button" data-t="projecten"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><b>Projecten</b><small>Voorbeelden met foto en verhaal</small></button>
   <button type="button" data-t="faq"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><b>Veelgestelde vragen</b><small>Vragen en antwoorden per pagina</small></button>
   <button type="button" data-t="nieuws"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg></span><b>Nieuws</b><small>Berichten uit de branche toevoegen</small></button>
+  <button type="button" data-t="gebr" id="bt-gebr" hidden><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><b>Gebruikers</b><small>Mensen uitnodigen, een rol geven of toegang intrekken</small></button>
   <a class="dk" href="#planning"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><b>Planning</b><small>Inbox, weekbord en KLIC. Opent in een eigen omgeving.</small></a>
  </div></div>
+ <div id="bp-gebr" class="bpn" hidden>
+  <button class="bback" type="button" data-t="home">&larr; Beheer</button>
+  <div class="brow"><h2>Gebruikers</h2><button class="sbtn or" type="button" id="gnew">+ Iemand uitnodigen</button></div>
+  <div class="glist" id="glist"><p class="mu">Laden...</p></div>
+  <p class="bnote">Een beheerder ziet alles en kan mensen toevoegen. Een planner werkt in de planning en het beheer van de website. Wie je uitnodigt, krijgt een mail met een link om zelf een wachtwoord te kiezen. Toegang intrekken werkt direct.</p>
+ </div>
  <div id="bp-vac" class="bpn" hidden>
   <button class="bback" type="button" data-t="home">&larr; Beheer</button>
   <div class="brow"><h2>Vacatures</h2><button class="sbtn or" type="button" id="vnew">+ Nieuwe vacature</button></div>
@@ -1447,8 +1455,28 @@ const nl=(d,o)=>d.toLocaleDateString('nl-NL',o);
 const waNum=t=>{let n=String(t||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='31'+n.slice(1);return n};
 let AANV=[],ADMV=[],WADM=WERK.slice(1).map(w=>({naam:w[0],uren:w[1],voor:w[2]||'Beide',uitleg:w[3]||''})),SOL=[],FB=[],tab='home';
 const bhGate=(state)=>{const no=$('#bh-no');$$('#bp-home,.bpn').forEach(p=>p.hidden=!isAdm||p.id!='bp-'+tab);no.hidden=isAdm;
- if(!isAdm)no.innerHTML=state=='wait'?'<h3>Even kijken of je beheerder bent</h3>':'<h3>Alleen voor beheerders</h3><p class="mu" style="margin-top:8px">Deze pagina is voor Jari, Nick en Marijn. Open de site met een account dat bewerkrechten heeft.</p>'};
+ if(!isAdm)no.innerHTML=state=='wait'?'<h3>Even kijken of je beheerder bent</h3>':'<h3>Alleen voor beheerders</h3><p class="mu" style="margin-top:8px">Deze pagina is voor Jari, Nick en Marijn. <a href="#inloggen">Log in</a> om verder te gaan.</p>'};
 bhGate('wait');
+/* beheer: gebruikers (alleen beheerder) */
+let GBR=[];
+const renderGebr=async()=>{const box=$('#glist');if(!box||!window.VDS)return;try{GBR=await VDS.medewerkers()}catch(x){box.innerHTML='<p class="mu">Gebruikers konden niet laden.</p>';return}
+ const me=((await VDS.sessie())||{}).user?.email||'';
+ box.innerHTML=GBR.map(m=>`<div class="edr gr${m.actief?'':' uit'}" data-em="${esc(m.email)}"><span></span><span class="gav">${esc((m.naam||m.email).slice(0,1).toUpperCase())}</span><div><h3>${esc(m.naam||m.email)}${m.email==me?' <small class="meta">(jij)</small>':''}</h3><span class="meta">${esc(m.email)} · ${m.rol=='beheerder'?'Beheerder':'Planner'} · ${m.actief?(m.uitgenodigd_op?'uitgenodigd '+new Date(m.uitgenodigd_op).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'nog niet uitgenodigd'):'geen toegang'}</span></div><div class="vact"><button class="sbtn gh" type="button" data-gedit>Bewerken</button>${m.actief?`<button class="sbtn gh" type="button" data-ginv>${m.uitgenodigd_op?'Opnieuw uitnodigen':'Uitnodigen'}</button>`:''}</div></div>`).join('')||'<p class="mu">Nog niemand.</p>'};
+const editGebr=m=>{const isNew=!m;m=m||{rol:'planner',actief:true};
+ openDet(`<div class="brow" style="margin:0"><h2 id="det-h" style="font-size:28px">${isNew?'Iemand uitnodigen':'Gebruiker bewerken'}</h2><button class="sbtn gh" type="button" data-close aria-label="Sluiten">✕</button></div>
+ <form class="edf" id="gf"><label>Naam<input name="naam" value="${esc(m.naam||'')}" required></label><label>E-mailadres<input name="email" type="email" value="${esc(m.email||'')}" ${isNew?'':'readonly'} required></label>
+ <label>Rol<select name="rol"><option value="planner"${m.rol=='planner'?' selected':''}>Planner: planning en website</option><option value="beheerder"${m.rol=='beheerder'?' selected':''}>Beheerder: alles, ook gebruikers</option></select></label>
+ ${isNew?'':`<div class="chips"><label><input type="checkbox" name="actief"${m.actief?' checked':''}> Heeft toegang</label></div>`}
+ <p class="lgm" role="status" aria-live="polite"></p>
+ <div class="vact"><button class="sbtn or" type="submit">${isNew?'Uitnodigen':'Opslaan'}</button></div></form>`);
+ $('#gf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const b=e.target.querySelector('[type=submit]');const out=e.target.querySelector('.lgm');b.disabled=true;
+  const d={email:f.get('email'),naam:f.get('naam'),rol:f.get('rol'),actief:isNew?true:!!f.get('actief')};
+  try{await VDS.medewerkerOpslaan(d);if(isNew){out.textContent='Opgeslagen. Uitnodiging versturen...';try{await VDS.uitnodigen(d.email);toast('Uitnodiging verstuurd naar '+d.email)}catch(x){toast(VDS.foutTekst(x)+' Je kunt later op Opnieuw uitnodigen drukken.')}}else toast('Opgeslagen');closeDet();renderGebr()}catch(x){out.textContent=VDS.foutTekst(x);b.disabled=false}}};
+$('#gnew')?.addEventListener('click',()=>editGebr(null));
+$('#glist')?.addEventListener('click',async e=>{const row=e.target.closest('[data-em]');if(!row)return;const m=GBR.find(x=>x.email==row.dataset.em);
+ if(e.target.closest('[data-gedit]'))editGebr(m);
+ if(e.target.closest('[data-ginv]')){const b=e.target.closest('button');b.disabled=true;try{await VDS.uitnodigen(m.email);toast('Uitnodiging verstuurd naar '+m.email);renderGebr()}catch(x){toast(VDS.foutTekst(x));b.disabled=false}}});
+window.VDS&&VDS.ready.then(async()=>{if((await VDS.rol())=='beheerder'){const t=$('#bt-gebr');if(t)t.hidden=false;renderGebr()}});
 $('[data-p=beheer]').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;bhGate();scrollTo({top:0,behavior:'instant'})});
 const det=$('#det'),detB=$('#det-b');let lastFocus=null;
 const openDet=html=>{lastFocus=document.activeElement;detB.innerHTML=html;det.classList.add('open');det.setAttribute('aria-hidden','false');setTimeout(()=>detB.querySelector('input,select,textarea,button')?.focus(),60)};
@@ -1487,7 +1515,7 @@ const editEd=(k,i)=>{const E=EDS[k],L=(EDATA[k]||E.def()).map(x=>({...x})),isNew
   return `<label>${lab}<input name="${n}" type="${t=='num'?'number':t=='date'?'date':t=='url'?'url':'text'}"${t=='num'?' min="0" step="0.5"':''} value="${esc(v??'')}"></label>`};
  openDet(`<div class="brow" style="margin:0"><h2 id="det-h" style="font-size:28px">${isNew?'Nieuwe '+E.naam:'Bewerken'}</h2><button class="sbtn gh" type="button" data-close aria-label="Sluiten">✕</button></div>
  <form class="edf" id="edf">${E.fields.map(fld).join('')}<div class="vact"><button class="sbtn or" type="submit">Opslaan</button>${isNew?'':'<button class="sbtn rd" type="button" id="ed-del">Verwijderen</button>'}</div></form>`);
- const fi=$('#ed-fi');if(fi)fi.onchange=async()=>{const f=fi.files[0];if(!f)return;$('#ed-fs').textContent='Bezig met uploaden...';try{const A=await claude.use('assets');if(!A)throw 0;const bm=await createImageBitmap(f);const sc=Math.min(1,1600/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));const up=await A.upload(blob);const u='/_blob/'+up.id;$('#edf [type=hidden]').value=u;$('#ed-fp').src=up.url||u;$('#ed-fs').textContent='Nieuwe foto gekozen'}catch(x){$('#ed-fs').textContent='Uploaden lukte niet'}};
+ const fi=$('#ed-fi');if(fi)fi.onchange=async()=>{const f=fi.files[0];if(!f)return;$('#ed-fs').textContent='Bezig met uploaden...';try{const A=await claude.use('assets');if(!A)throw 0;const bm=await createImageBitmap(f);const sc=Math.min(1,1600/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));const up=await A.upload(blob);const u=up.url||('/_blob/'+up.id);$('#edf [type=hidden]').value=u;$('#ed-fp').src=up.url||u;$('#ed-fs').textContent='Nieuwe foto gekozen'}catch(x){$('#ed-fs').textContent='Uploaden lukte niet'}};
  $('#edf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),o={...it};E.fields.forEach(([n,t])=>{if(t=='check'||t=='checkon')o[n]=!!f.get(n);else if(t=='lines')o[n]=String(f.get(n)||'').split('\n').map(x=>x.trim()).filter(Boolean);else if(t=='num')o[n]=+f.get(n)||0;else o[n]=String(f.get(n)||'').trim()});
   if(isNew)L.push(o);else L[i]=o;if(await saveEd(k,L))closeDet()};
  const del=$('#ed-del');if(del)del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Zeker weten?';setTimeout(()=>{del.dataset.sure='';del.textContent='Verwijderen'},3000);return}L.splice(i,1);if(await saveEd(k,L))closeDet()}};
@@ -1510,7 +1538,7 @@ const shareLI=v=>{openDet(`<div class="brow" style="margin:0"><h2 id="det-h" sty
 function renderTE(){$('#tedit').innerHTML=TM.map((t,i)=>`<div class="bcard" data-i="${i}" data-foto="${esc(t[7])}"><label class="tfoto" title="Foto wijzigen"><img src="${esc(tmSrc(t))}" alt="Foto van ${esc(t[0])}"><span>Foto wijzigen</span><input type="file" accept="image/*" data-foto hidden></label><label>Naam<input data-k="1" value="${esc(t[1])}"></label><label>Functie<input data-k="2" value="${esc(t[2])}"></label><label>Over ${esc(t[0])}<textarea data-k="3" rows="6">${esc(t[3])}</textarea></label><label>Weetje<input data-k="4" value="${esc(t[4])}"></label><label>E-mail<input data-k="5" type="email" value="${esc(t[5])}"></label></div>`).join('')}
 $('#tedit').addEventListener('change',async e=>{const inp=e.target.closest('[data-foto]');if(!inp||!inp.files[0])return;const card=inp.closest('.bcard'),lab=card.querySelector('.tfoto span');lab.textContent='Bezig met uploaden...';
  try{const A=await claude.use('assets');if(!A)throw 0;const bm=await createImageBitmap(inp.files[0]);const sc=Math.min(1,1200/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
-  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));const up=await A.upload(blob);card.dataset.foto='/_blob/'+up.id;card.querySelector('.tfoto img').src=up.url||('/_blob/'+up.id);lab.textContent='Nieuwe foto. Druk op Opslaan.';toast('Foto geüpload. Vergeet niet op te slaan.')}
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));const up=await A.upload(blob);card.dataset.foto=up.url||('/_blob/'+up.id);card.querySelector('.tfoto img').src=up.url||('/_blob/'+up.id);lab.textContent='Nieuwe foto. Druk op Opslaan.';toast('Foto geüpload. Vergeet niet op te slaan.')}
  catch(x){lab.textContent='Foto wijzigen';toast('Uploaden lukte niet')}inp.value=''});
 $('#tsave').onclick=async()=>{const items=$$('#tedit .bcard').map(c=>{const g=k=>c.querySelector(`[data-k="${k}"]`).value.trim();return{volledig:g(1),rol:g(2),bio:g(3),weetje:g(4),mail:g(5),foto:c.dataset.foto}});try{await DB.doc('instellingen/team').set({items});toast('Team opgeslagen')}catch(x){toast('Opslaan lukte niet')}};
 if($('#sitef'))$('#sitef').onsubmit=async e=>{e.preventDefault();const u=new FormData(e.target).get('url').trim();try{await DB.doc('instellingen/site').set({url:u});toast('Webadres opgeslagen')}catch(x){toast('Opslaan lukte niet')}};
@@ -1607,7 +1635,7 @@ function renderPloeg(){const af=AF.slice().sort((a,b)=>String(b.van).localeCompa
  $('#paf-l').innerHTML=af.map(a=>`<div class="pli" data-af="${esc(a.id)}" tabindex="0" role="button"><span class="gr"><b>${esc(pers(a.wie)?.naam||mach(a.wie)?.naam||'Onbekend')}</b><small>${esc(a.reden||'Afwezig')} · ${esc(fd(a.van))}${a.tot&&a.tot!=a.van?' t/m '+esc(fd(a.tot)):''}</small></span></div>`).join('')||'<p class="mu" style="margin:0;font-size:14px">Niemand afwezig.</p>'}
 function renderPlan(){if(!isAdm)return;renderWeek();renderInbox();renderList();renderKlic();renderPloeg();renderCamps()}
 const pSetView=v=>{pview=v;try{localStorage.setItem('vds-pv',v)}catch(e){}$$('#pnav [data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v));$$('.pv').forEach(p=>p.hidden=!isAdm||p.dataset.v!=v);scrollTo({top:0,behavior:'instant'})};
-const pGate=st=>{$('#pgate').hidden=isAdm;if(!isAdm)$('#pgate').innerHTML=st=='wait'?'<h2>Even kijken of je toegang hebt</h2>':'<h2>Alleen voor de planning</h2><p class="mu">Open de site met een account dat bewerkrechten heeft.</p>';pSetView(pview)};
+const pGate=st=>{$('#pgate').hidden=isAdm;if(!isAdm)$('#pgate').innerHTML=st=='wait'?'<h2>Even kijken of je toegang hebt</h2>':'<h2>Alleen voor de planning</h2><p class="mu"><a href="#inloggen">Log in</a> met je account om de planning te openen.</p>';pSetView(pview)};
 pGate('wait');$('#ls-st').innerHTML+=KST.map(s=>`<option>${s}</option>`).join('');
 $('#pnav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)pSetView(b.dataset.v)});
 $('#pw-prev').onclick=()=>{pwk.setDate(pwk.getDate()-7);pdsel=0;renderWeek()};$('#pw-next').onclick=()=>{pwk.setDate(pwk.getDate()+7);pdsel=0;renderWeek()};$('#pw-now').onclick=()=>{pwk=MND(new Date());pdsel=null;renderWeek()};
@@ -1761,8 +1789,20 @@ const editA=a=>{const isNew=!a.id;pOpen(isNew?'Afwezigheid toevoegen':'Afwezighe
 
 /* database koppelen */
 const IC={p:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',b:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'};
-function renderLogin(){const c=$('#lgc');if(!c)return;c.innerHTML=isAdm?`<h1>Welkom</h1><p>Je bent ingelogd. Waar wil je naartoe?</p><div class="go"><a href="#planning"><i>${IC.p}</i><span><b>Planning</b><small>Inbox, weekbord, KLIC en de ploeg</small></span></a><a href="#beheer"><i>${IC.b}</i><span><b>Beheer</b><small>Vacatures, team, werksoorten en meer</small></span></a></div><a class="bk" href="#home">&larr; Naar de website</a>`
- :`<h1>Inloggen</h1><p>Dit deel is alleen voor medewerkers van Van Doorn Schreuder. Je hebt nu geen toegang.</p><p>Werk je bij ons? Vraag Jari om toegang. Daarna kom je hier direct in de planning en het beheer.</p><a class="bk" href="#home">&larr; Naar de website</a>`}
+async function renderLogin(){const c=$('#lgc');if(!c)return;const V=window.VDS;
+ const msg=(t,ok)=>{const m=c.querySelector('.lgm');if(m){m.textContent=t;m.classList.toggle('ok',!!ok)}};
+ if(V&&V.zetWachtwoord){c.innerHTML=`<h1>Kies je wachtwoord</h1><p>Welkom! Kies een wachtwoord waarmee je voortaan inlogt.</p><form class="lgf" id="lg-pw"><label>Nieuw wachtwoord<input type="password" name="pw" minlength="8" autocomplete="new-password" required></label><label>Herhaal wachtwoord<input type="password" name="pw2" minlength="8" autocomplete="new-password" required></label><p class="lgm" role="status" aria-live="polite"></p><button class="sbtn or" type="submit">Wachtwoord opslaan</button></form>`;
+  $('#lg-pw').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('pw')!==f.get('pw2')){msg('De twee wachtwoorden zijn niet gelijk.');return}const b=e.target.querySelector('button');b.disabled=true;msg('Bezig met opslaan...');try{await V.nieuwWachtwoord(f.get('pw'));V.zetWachtwoord=false;msg('Opgeslagen. Je wordt doorgestuurd.',true);setTimeout(()=>{location.hash='#planning';location.reload()},700)}catch(x){msg(V.foutTekst(x));b.disabled=false}};return}
+ if(isAdm){const r=V?await V.rol():null;c.innerHTML=`<h1>Welkom</h1><p>Je bent ingelogd${r?' als '+(r=='beheerder'?'beheerder':'planner'):''}. Waar wil je naartoe?</p><div class="go"><a href="#planning"><i>${IC.p}</i><span><b>Planning</b><small>Inbox, weekbord, KLIC en de ploeg</small></span></a><a href="#beheer"><i>${IC.b}</i><span><b>Beheer</b><small>Vacatures, team, werksoorten${r=='beheerder'?', gebruikers':''} en meer</small></span></a></div><div class="lgx"><a class="bk" href="#home">&larr; Naar de website</a><button class="sbtn gh" type="button" data-uit>Uitloggen</button></div>`;return}
+ const se=V?await V.sessie():null;
+ if(se){c.innerHTML=`<h1>Geen toegang</h1><p>Je bent ingelogd als ${esc(se.user.email)}, maar dit account heeft (nog) geen toegang tot de planning. Vraag Jari om je toe te voegen.</p><div class="lgx"><a class="bk" href="#home">&larr; Naar de website</a><button class="sbtn gh" type="button" data-uit>Uitloggen</button></div>`;return}
+ if(!V||!V.sb()){c.innerHTML=`<h1>Inloggen</h1><p>Inloggen lukt nu even niet. Ververs de pagina of probeer het later opnieuw.</p><a class="bk" href="#home">&larr; Naar de website</a>`;return}
+ c.innerHTML=`<h1>Inloggen</h1><p>Voor medewerkers van Van Doorn Schreuder: planning en beheer.</p><form class="lgf" id="lg-in"><label>E-mailadres<input type="email" name="email" autocomplete="username" required></label><label>Wachtwoord<input type="password" name="pw" autocomplete="current-password" required></label><p class="lgm" role="status" aria-live="polite">${esc(V.linkFout||'')}</p><button class="sbtn or" type="submit">Inloggen</button></form><button class="lgl" type="button" data-verg>Wachtwoord vergeten?</button><a class="bk" href="#home">&larr; Naar de website</a>`;
+ $('#lg-in').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const b=e.target.querySelector('button');b.disabled=true;msg('Bezig met inloggen...');try{await V.login(f.get('email'),f.get('pw'));msg('Gelukt.',true);location.hash='#planning';location.reload()}catch(x){msg(V.foutTekst(x));b.disabled=false}};
+ c.querySelector('[data-verg]').onclick=()=>{const em=c.querySelector('[name=email]').value;c.innerHTML=`<h1>Wachtwoord vergeten</h1><p>Vul je e-mailadres in. Je krijgt een mail met een link om een nieuw wachtwoord te kiezen.</p><form class="lgf" id="lg-vg"><label>E-mailadres<input type="email" name="email" autocomplete="username" required value="${esc(em)}"></label><p class="lgm" role="status" aria-live="polite"></p><button class="sbtn or" type="submit">Stuur de link</button></form><button class="lgl" type="button" data-terug>&larr; Terug naar inloggen</button>`;
+  c.querySelector('[data-terug]').onclick=()=>{V.linkFout='';renderLogin()};
+  $('#lg-vg').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const b=e.target.querySelector('button');b.disabled=true;msg('Bezig...');try{await V.vergeten(f.get('email'));msg('Als dit adres bij ons bekend is, staat er nu een mail in je inbox. Kijk ook even in je spam.',true)}catch(x){msg(V.foutTekst(x));b.disabled=false}}}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-uit]')){e.preventDefault();window.VDS&&VDS.uitloggen()}});
 (async()=>{if(!window.claude||!claude.use){$$('a[href="#inloggen"]').forEach(a=>{a.href=PORTAL;a.target='_blank';a.rel='noopener'});if(/^#(beheer|planning|inloggen)/.test(location.hash)){location.replace(PORTAL+location.hash);return}bhGate();authDone=true;renderLogin();return}
  try{[DB,USER]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
  if(USER){try{isAdm=!!(await USER.canEdit())}catch(e){}try{const c=await USER.can('data.write');canW=c===null?!!DB:!!c}catch(e){canW=!!DB}}
