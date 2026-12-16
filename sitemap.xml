@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vdsinfratechniek.nl/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://vdsinfratechniek.nl/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
+  <url><loc>https://vdsinfratechniek.nl/raketboring/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vdsinfratechniek.nl/graafwerk/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vdsinfratechniek.nl/mantelbuizen/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vdsinfratechniek.nl/kabel-naar-tuinhuis/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vdsinfratechniek.nl/gasleiding-tuin/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vdsinfratechniek.nl/zakelijk/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 </urlset>
